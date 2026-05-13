@@ -1,0 +1,19 @@
+services:
+  migration-enrichment-service:
+    image: migration-enrichment-service:1.0
+    build: .
+    container_name: migration-enrichment-service
+
+    ports:
+      - "8092:8092"
+    environment:
+      - SPRING_KAFKA_BOOTSTRAP_SERVERS=kafka:9092
+      - SPRING_DATA_MONGODB_URI=mongodb://host.docker.internal:27017/migrationdb
+      - SPRING_DATA_MONGODB_DATABASE=migrationdb
+
+    networks:
+      - kafka-net
+
+networks:
+  kafka-net:
+    external: true
